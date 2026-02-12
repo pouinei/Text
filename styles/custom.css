@@ -1,0 +1,805 @@
+/* Custom styling for the Streamlit app */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Light Mode (Default) */
+:root {
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary-color: #8b5cf6;
+    --accent-color: #ec4899;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --background-color: #f8fafc;
+    --background-secondary: #f1f5f9;
+    --text-color: #1e293b;
+    --text-light: #64748b;
+    --border-color: #e2e8f0;
+    --card-background: #ffffff;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    --input-background: #ffffff;
+    --input-border: #e2e8f0;
+    --header-text: #1e293b;
+    --sidebar-bg: rgba(99, 102, 241, 0.05);
+}
+
+/* Dark Mode */
+[data-theme="dark"],
+.dark-mode {
+    --primary-color: #818cf8;
+    --primary-dark: #6366f1;
+    --secondary-color: #a78bfa;
+    --accent-color: #f472b6;
+    --success-color: #34d399;
+    --warning-color: #fbbf24;
+    --danger-color: #f87171;
+    --background-color: #0f172a;
+    --background-secondary: #1e293b;
+    --text-color: #f1f5f9;
+    --text-light: #cbd5e1;
+    --border-color: #334155;
+    --card-background: #1e293b;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    --input-background: #0f172a;
+    --input-border: #334155;
+    --header-text: #f1f5f9;
+    --sidebar-bg: rgba(99, 102, 241, 0.1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px rgba(99, 102, 241, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(99, 102, 241, 0.3);
+    }
+}
+
+/* Body and main styling */
+* {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--background-color) 0%, var(--background-secondary) 100%);
+    color: var(--text-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Main container */
+.main {
+    background: linear-gradient(135deg, var(--background-color) 0%, var(--background-secondary) 100%);
+    color: var(--text-color);
+    animation: fadeIn 0.6s ease-out;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.block-container {
+    padding: 3rem 2rem;
+    max-width: 1400px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Title and heading styling */
+h1 {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    animation: slideInLeft 0.7s ease-out;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+    animation: slideInLeft 0.6s ease-out 0.1s backwards;
+}
+
+h3 {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.25rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Button styling - Primary */
+.stButton > button {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 12px 28px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton > button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.stButton > button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: var(--shadow-xl);
+}
+
+.stButton > button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    border-right: 1px solid var(--border-color);
+    animation: slideInLeft 0.8s ease-out;
+}
+
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Metric cards */
+[data-testid="metric-container"] {
+    background: var(--card-background);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: scaleIn 0.6s ease-out;
+    color: var(--text-color);
+}
+
+[data-testid="metric-container"]:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-color);
+}
+
+/* Text input and text area */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea {
+    background-color: var(--input-background) !important;
+    border: 2px solid var(--input-border) !important;
+    color: var(--text-color) !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    font-size: 0.95rem !important;
+    transition: all 0.3s ease !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+    outline: none !important;
+    background-color: var(--input-background) !important;
+}
+
+textarea {
+    resize: vertical !important;
+    min-height: 120px !important;
+}
+
+/* Select boxes and dropdowns */
+.stSelectbox > div > div,
+.stMultiSelect > div > div {
+    border-radius: 10px !important;
+    border: 2px solid var(--border-color) !important;
+    transition: all 0.3s ease !important;
+}
+
+.stSelectbox > div > div:hover,
+.stMultiSelect > div > div:hover {
+    border-color: var(--primary-color) !important;
+}
+
+/* Slider styling */
+.stSlider {
+    padding: 20px 10px !important;
+}
+
+.stSlider > div > div > div > div {
+    background-color: var(--primary-color) !important;
+}
+
+/* Radio buttons */
+.stRadio > label {
+    padding-left: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stRadio > label:hover {
+    color: var(--primary-color);
+}
+
+/* Checkbox */
+.stCheckbox > label {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stCheckbox > label:hover {
+    color: var(--primary-color);
+}
+
+/* File uploader */
+[data-testid="stFileUploaderDropzone"] {
+    border: 2px dashed var(--primary-color) !important;
+    border-radius: 12px !important;
+    background-color: rgba(99, 102, 241, 0.05) !important;
+    padding: 40px !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    background-color: rgba(99, 102, 241, 0.1) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+/* Expander styling */
+.streamlit-expanderHeader {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%) !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--border-color) !important;
+    transition: all 0.3s ease !important;
+    padding: 12px 16px !important;
+}
+
+.streamlit-expanderHeader:hover {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%) !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* Alert/Message styling */
+.stAlert {
+    border-radius: 12px !important;
+    border-left: 4px solid !important;
+    padding: 16px 20px !important;
+    animation: slideInRight 0.5s ease-out !important;
+}
+
+/* Success message */
+[data-testid="stSuccess"] {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    border-color: var(--success-color) !important;
+    color: #065f46 !important;
+}
+
+[data-testid="stSuccess"] > div > p {
+    color: #065f46 !important;
+}
+
+[data-theme="dark"] [data-testid="stSuccess"] {
+    color: #86efac !important;
+}
+
+[data-theme="dark"] [data-testid="stSuccess"] > div > p {
+    color: #86efac !important;
+}
+
+/* Warning message */
+[data-testid="stWarning"] {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+    border-color: var(--warning-color) !important;
+    color: #78350f !important;
+}
+
+[data-testid="stWarning"] > div > p {
+    color: #78350f !important;
+}
+
+[data-theme="dark"] [data-testid="stWarning"] {
+    color: #fcd34d !important;
+}
+
+[data-theme="dark"] [data-testid="stWarning"] > div > p {
+    color: #fcd34d !important;
+}
+
+/* Error message */
+[data-testid="stError"] {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    border-color: var(--danger-color) !important;
+    color: #7f1d1d !important;
+}
+
+[data-testid="stError"] > div > p {
+    color: #7f1d1d !important;
+}
+
+[data-theme="dark"] [data-testid="stError"] {
+    color: #fca5a5 !important;
+}
+
+[data-theme="dark"] [data-testid="stError"] > div > p {
+    color: #fca5a5 !important;
+}
+
+/* Info message */
+[data-testid="stInfo"] {
+    background-color: rgba(99, 102, 241, 0.1) !important;
+    border-color: var(--primary-color) !important;
+    color: #312e81 !important;
+}
+
+[data-testid="stInfo"] > div > p {
+    color: #312e81 !important;
+}
+
+[data-theme="dark"] [data-testid="stInfo"] {
+    color: #bfdbfe !important;
+}
+
+[data-theme="dark"] [data-testid="stInfo"] > div > p {
+    color: #bfdbfe !important;
+}
+
+/* Tabs styling */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px 8px 0 0 !important;
+    background-color: var(--background-secondary) !important;
+    border: none !important;
+    color: var(--text-light) !important;
+    transition: all 0.3s ease !important;
+    padding: 12px 20px !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+    color: white !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+.stTabs [data-testid="stTabPanel"] {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Data table styling */
+[data-testid="stDataFrame"] {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-md) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* Data table header */
+[data-testid="stDataFrame"] thead {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+    color: white !important;
+}
+
+[data-testid="stDataFrame"] tbody tr:hover {
+    background-color: rgba(99, 102, 241, 0.05) !important;
+}
+
+/* Markdown content */
+.markdown-text-container {
+    line-height: 1.8;
+    color: var(--text-color);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.markdown-text-container p {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+.markdown-text-container strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.markdown-text-container code {
+    background-color: var(--background-secondary);
+    border-radius: 6px;
+    padding: 2px 6px;
+    color: var(--accent-color);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+}
+
+/* Horizontal line */
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    margin: 30px 0;
+}
+
+/* Progress bar */
+.stProgress > div > div {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+}
+
+/* Spinner/Loading */
+.stSpinner > div {
+    border-color: var(--primary-color) !important;
+}
+
+/* Caption text */
+.caption {
+    color: var(--text-light) !important;
+    font-size: 0.85rem !important;
+}
+
+/* Link styling */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+/* Custom card effect */
+.card-effect {
+    background: var(--card-background);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: scaleIn 0.6s ease-out;
+    color: var(--text-color);
+}
+
+.card-effect:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-color);
+}
+
+/* Glass morphism effect for modals */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .glass-effect {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1.5rem 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ===== DARK MODE TEXT VISIBILITY FIX ===== */
+
+/* Dark mode - ensure all text is visible */
+[data-theme="dark"],
+.dark-mode {
+    background-color: var(--background-color) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] body,
+.dark-mode body {
+    background-color: var(--background-color) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] p,
+.dark-mode p {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] span,
+.dark-mode span {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] div,
+.dark-mode div {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, [data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6,
+.dark-mode h1, .dark-mode h2, .dark-mode h3, .dark-mode h4, .dark-mode h5, .dark-mode h6 {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .markdown-text-container,
+.dark-mode .markdown-text-container {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .markdown-text-container p,
+.dark-mode .markdown-text-container p {
+    color: var(--text-color) !important;
+}
+
+/* Fix all hardcoded light gray colors in dark mode */
+[data-theme="dark"] [style*="color: #1e293b"],
+.dark-mode [style*="color: #1e293b"],
+[data-theme="dark"] [style*="color:#1e293b"],
+.dark-mode [style*="color:#1e293b"] {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] [style*="color: #64748b"],
+.dark-mode [style*="color: #64748b"],
+[data-theme="dark"] [style*="color:#64748b"],
+.dark-mode [style*="color:#64748b"] {
+    color: var(--text-light) !important;
+}
+
+[data-theme="dark"] [style*="color: #94a3b8"],
+.dark-mode [style*="color: #94a3b8"],
+[data-theme="dark"] [style*="color:#94a3b8"],
+.dark-mode [style*="color:#94a3b8"] {
+    color: var(--text-light) !important;
+}
+
+/* Dark mode - subheader styling */
+[data-theme="dark"] h4,
+.dark-mode h4 {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .stSubheader,
+.dark-mode .stSubheader {
+    color: var(--text-color) !important;
+}
+
+/* Dark mode - metric values */
+[data-theme="dark"] [data-testid="metric-container"],
+.dark-mode [data-testid="metric-container"] {
+    background: var(--card-background) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] [data-testid="metric-container"] div,
+.dark-mode [data-testid="metric-container"] div {
+    color: var(--text-color) !important;
+}
+
+/* Dark mode - ensure container text is visible */
+[data-theme="dark"] .stMarkdown,
+.dark-mode .stMarkdown {
+    color: var(--text-color) !important;
+}
+
+/* Ensure inline HTML text respects dark mode */
+[data-theme="dark"] [style*="background: linear-gradient"],
+.dark-mode [style*="background: linear-gradient"] {
+    color: var(--text-color) !important;
+}
+
+/* Dark mode - text in cards and containers */
+[data-theme="dark"] .card-effect,
+.dark-mode .card-effect {
+    background: var(--card-background) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .card-effect p,
+.dark-mode .card-effect p {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .card-effect h4,
+.dark-mode .card-effect h4 {
+    color: var(--text-color) !important;
+}
+
+/* Dark mode - small text/captions */
+[data-theme="dark"] small,
+.dark-mode small {
+    color: var(--text-light) !important;
+}
+
+[data-theme="dark"] [style*="font-size: 0.85rem"],
+.dark-mode [style*="font-size: 0.85rem"],
+[data-theme="dark"] [style*="font-size: 0.9rem"],
+.dark-mode [style*="font-size: 0.9rem"] {
+    color: var(--text-light) !important;
+}
+
+/* Dark mode - ensure summary and results are visible */
+[data-theme="dark"] [style*="border-radius: 12px"],
+.dark-mode [style*="border-radius: 12px"] {
+    color: var(--text-color) !important;
+}
+
+/* ===== EXTRA INLINE STYLE OVERRIDES FOR DARK MODE ===== */
+/* Override common inline white/light backgrounds inserted in pages */
+[data-theme="dark"] [style*="background: white"],
+.dark-mode [style*="background: white"],
+[data-theme="dark"] [style*="background:#ffffff"],
+.dark-mode [style*="background:#ffffff"],
+[data-theme="dark"] [style*="background: #f8fafc"],
+.dark-mode [style*="background: #f8fafc"],
+[data-theme="dark"] [style*="background: #e2e8f0"],
+.dark-mode [style*="background: #e2e8f0"] {
+    background: var(--card-background) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* Override common light borders used inline */
+[data-theme="dark"] [style*="border: 1px solid #e2e8f0"],
+.dark-mode [style*="border: 1px solid #e2e8f0"],
+[data-theme="dark"] [style*="border: 1px solid rgba(99, 102, 241, 0.2)"],
+.dark-mode [style*="border: 1px solid rgba(99, 102, 241, 0.2)"] {
+    border-color: var(--border-color) !important;
+}
+
+/* Map hardcoded text colors to semantic variables in dark mode */
+[data-theme="dark"] [style*="color: #1e293b"],
+.dark-mode [style*="color: #1e293b"],
+[data-theme="dark"] [style*="color: #312e81"],
+.dark-mode [style*="color: #312e81"],
+[data-theme="dark"] [style*="color: #4f46e5"],
+.dark-mode [style*="color: #4f46e5"],
+[data-theme="dark"] [style*="color: #6366f1"],
+.dark-mode [style*="color: #6366f1"],
+[data-theme="dark"] [style*="color: #64748b"],
+.dark-mode [style*="color: #64748b"],
+[data-theme="dark"] [style*="color: #94a3b8"],
+.dark-mode [style*="color: #94a3b8"] {
+    color: var(--text-color) !important;
+}
+
+/* Map alert/red tones to accessible danger color in dark mode */
+[data-theme="dark"] [style*="color: #7f1d1d"],
+.dark-mode [style*="color: #7f1d1d"],
+[data-theme="dark"] [style*="color: #991b1b"],
+.dark-mode [style*="color: #991b1b"],
+[data-theme="dark"] [style*="color: #ef4444"],
+.dark-mode [style*="color: #ef4444"] {
+    color: var(--danger-color) !important;
+}
+
+/* Ensure inline white backgrounds for list/cards are darkened */
+[data-theme="dark"] [style*="background: linear-gradient(135deg, #ffffff"],
+.dark-mode [style*="background: linear-gradient(135deg, #ffffff"],
+[data-theme="dark"] [style*="background: linear-gradient(135deg, #f8fafc"],
+.dark-mode [style*="background: linear-gradient(135deg, #f8fafc"] {
+    background: linear-gradient(135deg, var(--card-background) 0%, rgba(255,255,255,0.02) 100%) !important;
+    color: var(--text-color) !important;
+}
+
+/* Keyword highlight styling */
+.kw-highlight {
+    background-color: #fff176;
+    color: #000;
+    padding: 0 4px;
+    border-radius: 3px;
+}
+
+[data-theme="dark"] .kw-highlight,
+.dark-mode .kw-highlight {
+    background-color: rgba(250, 204, 21, 0.18) !important;
+    color: var(--text-color) !important;
+}

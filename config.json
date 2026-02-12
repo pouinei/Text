@@ -1,0 +1,110 @@
+{
+  "application": {
+    "name": "Text Summarization Platform",
+    "version": "1.0.0",
+    "description": "AI-powered text summarization with advanced analytics",
+    "author": "AI Development Team"
+  },
+  "summarization": {
+    "default_method": "abstractive",
+    "default_length": 3,
+    "quality_level": "standard",
+    "algorithms": {
+      "extractive": {
+        "enabled": true,
+        "methods": ["tfidf", "textrank", "lsa"]
+      },
+      "abstractive": {
+        "enabled": true,
+        "models": ["bart", "t5", "pegasus"]
+      },
+      "hybrid": {
+        "enabled": true,
+        "combine_method": "ensemble"
+      }
+    },
+    "processing": {
+      "timeout": 30,
+      "max_tokens": 300,
+      "min_tokens": 50,
+      "batch_size": 5
+    }
+  },
+  "language": {
+    "primary": "en",
+    "supported": ["en", "es", "fr", "de", "zh", "ja", "it", "pt"],
+    "multilingual": false
+  },
+  "file_handling": {
+    "supported_formats": ["txt", "pdf", "docx"],
+    "max_file_size_mb": 100,
+    "max_batch_files": 50,
+    "auto_cleanup_days": 30
+  },
+  "analytics": {
+    "readability_metrics": true,
+    "complexity_analysis": true,
+    "vocabulary_analysis": true,
+    "sentiment_analysis": false,
+    "save_statistics": true
+  },
+  "export": {
+    "formats": ["txt", "pdf", "docx", "json", "csv"],
+    "include_metadata": true,
+    "include_statistics": true,
+    "compress_batch": true
+  },
+  "notifications": {
+    "email_on_completion": false,
+    "batch_completion_alert": true,
+    "error_notifications": true,
+    "weekly_digest": false
+  },
+  "caching": {
+    "enabled": true,
+    "cache_summaries": true,
+    "cache_analytics": true,
+    "expiration_days": 7,
+    "max_cache_size_mb": 500
+  },
+  "api": {
+    "enabled": false,
+    "rate_limit": 100,
+    "rate_limit_window": "hour",
+    "authentication": "api_key"
+  },
+  "security": {
+    "privacy_mode": false,
+    "enable_history": true,
+    "encrypt_cache": false,
+    "auto_delete_after_days": null
+  },
+  "ui": {
+    "theme": "light",
+    "animations": true,
+    "show_metrics": true,
+    "compact_mode": false
+  },
+  "performance": {
+    "use_gpu": true,
+    "max_workers": 4,
+    "memory_limit_gb": 8,
+    "optimize_batch": true
+  },
+  "logging": {
+    "level": "info",
+    "file_logging": true,
+    "debug_mode": false,
+    "verbose": false
+  },
+  "features": {
+    "batch_processing": true,
+    "method_comparison": true,
+    "text_analytics": true,
+    "history_tracking": true,
+    "export_options": true,
+    "api_access": false,
+    "email_reports": false,
+    "collaboration": false
+  }
+}
